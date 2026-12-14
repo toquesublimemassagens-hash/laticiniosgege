@@ -20,7 +20,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Poppins","Inter",system-ui,sans-serif;line-height:1.12;margin:0 0 .45em;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 h3{font-weight:600}
@@ -44,8 +44,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hlogo{width:clamp(96px,14vw,140px);height:auto;margin-bottom:16px;filter:drop-shadow(0 8px 18px #04177088);animation:float 4s ease-in-out infinite}
 footer img{width:72px;height:72px;object-fit:contain}
 footer .wrap{align-items:center}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;white-space:nowrap;flex:none}
+nav{display:flex;gap:2px 4px;flex-wrap:wrap;justify-content:flex-end;flex:1;overflow:visible}
+nav a{text-decoration:none;font-weight:700;padding:9px 12px;border-radius:999px;white-space:nowrap;flex:none;font-size:15.5px}
+@media(min-width:901px){header .wrap{padding-block:8px}nav{align-content:center;row-gap:4px}}
+@media(min-width:901px) and (max-width:1500px){nav a{padding:7px 10px;font-size:14.5px}}
 nav a:hover{background:#ffffff22}
 nav a.on{background:#ffffff2e}
 .burger{display:none;width:48px;height:48px;border-radius:14px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer;place-items:center}
@@ -55,7 +57,7 @@ nav a.on{background:#ffffff2e}
 .burger[aria-expanded=true] span{background:transparent}
 .burger[aria-expanded=true] span::before{transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded=true] span::after{transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1320px){
+@media(max-width:900px){
  .burger{display:grid}
  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;background:var(--deep);padding:8px max(5vw,16px) 18px;box-shadow:0 18px 30px #0005;display:none}
  nav.open{display:flex;animation:drop .3s cubic-bezier(.2,.8,.2,1.2) both}
@@ -63,6 +65,7 @@ nav a.on{background:#ffffff2e}
  nav a.cta{text-align:center;margin-top:6px}
  header .wrap{position:relative}
 }
+header.compact .burger{display:grid}header.compact nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;background:var(--deep);padding:8px max(5vw,16px) 18px;box-shadow:0 18px 30px #0005;display:none}header.compact nav.open{display:flex;animation:drop .3s cubic-bezier(.2,.8,.2,1.2) both}header.compact nav a{padding:12px 16px;font-size:18px}header.compact nav a.cta{text-align:center;margin-top:6px}header.compact .wrap{position:relative}
 @keyframes drop{from{opacity:0;transform:translateY(-12px)}}
 nav a.cta{background:var(--red)}
 
@@ -191,7 +194,6 @@ footer p{margin:0;font-size:15px}
 .btn{transition:transform .2s}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
 .num strong{animation:pop .7s both}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rot span{opacity:0}.rot span:first-child{opacity:1;transform:none}}
 
 .visit{background:var(--blue2)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -239,7 +241,6 @@ footer p{margin:0;font-size:15px}
 .mq .mqt{display:flex;flex-wrap:nowrap;width:max-content;min-width:max-content;animation:mq 30s linear infinite;-webkit-animation:mq 30s linear infinite;will-change:transform}
 .mq .mqt>div{display:flex;flex:none;align-items:center;gap:40px;padding-right:40px;width:max-content;min-width:max-content}
 .mq span{flex:none;white-space:nowrap;min-width:max-content}.mq img{flex:none;width:34px;min-width:34px;height:34px;border-radius:50%;background:#fff;animation:spin 6s linear infinite}
-@media(prefers-reduced-motion:reduce){.mq .mqt{animation:mq 45s linear infinite!important}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 /* linha do tempo interativa */
@@ -705,8 +706,7 @@ img.ph.fit{object-fit:contain!important;background:#fff;padding:10px}
 .fdrops i:nth-child(1){left:8%;animation-delay:0s}.fdrops i:nth-child(2){left:22%;animation-delay:1.6s;transform:scale(.7)}.fdrops i:nth-child(3){left:36%;animation-delay:3.1s}.fdrops i:nth-child(4){left:63%;animation-delay:.8s}.fdrops i:nth-child(5){left:77%;animation-delay:2.4s}.fdrops i:nth-child(6){left:90%;animation-delay:4s}.fdrops i:nth-child(7){left:50%;animation-delay:3.7s}
 @keyframes fdr{0%{transform:translateY(0);opacity:0}10%{opacity:.35}100%{transform:translateY(900px);opacity:0}}
 footer ul.fnav{display:block;columns:2;column-gap:24px}footer ul.fnav li{break-inside:avoid}
-@media(prefers-reduced-motion:no-preference){.cow-tail{transform-origin:0 0;animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:rotate(14deg)}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cow-tail{transform-origin:0 0;animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:rotate(14deg)}}
 </style>
 </head>
 <body>
@@ -1031,7 +1031,7 @@ const tIc=[
 ];
 const tTitle=["A compra do Leite Sul","Pasteurizado e mussarela","Chega o leite longa vida","Achocolatado e creme UHT","Novas unidades","A tradição continua"];
 const ttabs=document.getElementById('ttabs'),tpanel=document.getElementById('tpanel'),tbar=document.getElementById('tbar'),tplay=document.getElementById('tplay');
-let ti=0,tAuto=!matchMedia('(prefers-reduced-motion:reduce)').matches,tStart=performance.now(),tHold=false;const TDUR=6000;
+let ti=0,tAuto=true,tStart=performance.now(),tHold=false;const TDUR=6000;
 const TSTEP=360/tl.length;let tLoop=0,tPrev=0;
 ttabs.innerHTML=tl.map(([y],i)=>`<button class="ttab" role="tab" type="button" id="tt${i}" aria-selected="${i===0}" data-i="${i}" style="--a:${i*TSTEP}deg"><span>${['1988','Primeiros anos','Leite UHT','Achocolatado','Novas unidades','Hoje'][i]||y}</span></button>`).join('');
 function showT(i,user){ti=(i+tl.length)%tl.length;const [y,t]=tl[ti];
@@ -1058,7 +1058,7 @@ const rot=[...document.querySelectorAll('#rot span')];let ri=0;
 const mqT=['Leite UHT integral','Semidesnatado','Desnatado','Creme de leite','Achocolatado Kids','Bebidas lácteas','Leite fermentado','Queijo minas','Manteiga','Desde 1988'].map((x,i)=>`<span>${x}</span><img src="img/logo-${['blue','green','red','orange'][i%4]}.png" alt="">`).join('');
 document.getElementById('mq').innerHTML=mqT;document.getElementById('mq2').innerHTML=mqT;
 // revelar ao rolar
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.band:not(.hero) h2, .step, .vc, .cc, .ct, .unit, .num, form').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';rvObs.observe(el)})}
+if('IntersectionObserver' in window&&true){const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.band:not(.hero) h2, .step, .vc, .cc, .ct, .unit, .num, form').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';rvObs.observe(el)})}
 // voltar ao topo
 const topB=document.getElementById('top');addEventListener('scroll',()=>topB.classList.toggle('show',scrollY>700),{passive:true});topB.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
@@ -1116,9 +1116,9 @@ function open(i){mode='p';const L=list();idx=(i+L.length)%L.length;const p=L[idx
 function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;drawChips();drawGrid()});
 grid.addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;open(list().findIndex(p=>p.id===b.dataset.id))});
-grid.addEventListener('pointermove',e=>{const b=e.target.closest('.prod');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`perspective(700px) translateY(-8px) rotateX(${-y*8}deg) rotateY(${x*10}deg)`});
+grid.addEventListener('pointermove',e=>{const b=e.target.closest('.prod');if(!b||false)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`perspective(700px) translateY(-8px) rotateX(${-y*8}deg) rotateY(${x*10}deg)`});
 grid.addEventListener('pointerout',e=>{const b=e.target.closest('.prod');if(b&&!b.contains(e.relatedTarget))b.style.transform=''});
-md.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;if(t.id==='mx'||t.id==='mc')close();if(t.id==='mp')open(idx-1);if(t.id==='mn')open(idx+1)});
+md.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;if(t.id==='mx')close();if(t.id==='mp')open(idx-1);if(t.id==='mn')open(idx+1)});
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
 document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')mode==='r'?openR(rIdx+1):open(idx+1);if(e.key==='ArrowLeft')mode==='r'?openR(rIdx-1):open(idx-1)});
 grid.addEventListener('animationend',e=>e.target.classList&&e.target.classList.remove('in'));
@@ -1127,7 +1127,7 @@ const fmt=n=>n.toLocaleString('pt-BR');
 const cts=[...document.querySelectorAll('.ct strong')];
 const runCt=el=>{const n=+el.dataset.n,pre=el.dataset.pre||'',t0=performance.now(),d=1600;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=pre+fmt(Math.round(n*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 cts.forEach(el=>el.textContent=(el.dataset.pre||'')+fmt(+el.dataset.n));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const ctObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runCt(e.target);ctObs.unobserve(e.target)}}),{threshold:.6});cts.forEach(el=>ctObs.observe(el))}
+if(true&&'IntersectionObserver' in window){const ctObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runCt(e.target);ctObs.unobserve(e.target)}}),{threshold:.6});cts.forEach(el=>ctObs.observe(el))}
 const menu=document.getElementById('menu'),burger=document.getElementById('burger');
 const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
 burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
@@ -1163,15 +1163,15 @@ pinsG.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)showM(+
 pinsG.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showM(+g.dataset.i,true)}});
 minfo.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)showM(+b.dataset.i,true)});
 showM(1);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(mAuto)showM(mi+1)},5000);
+if(true)setInterval(()=>{if(mAuto)showM(mi+1)},5000);
 else document.querySelectorAll('#map animateMotion').forEach(a=>a.remove());
 // banner rotativo do topo
 const SL=[null,{id:"minas",k:"Queijos",bg:"#fff",cap:"Queijo minas frescal Gege"},{id:"creme-uht",k:"Creme de leite",bg:"#fff",cap:"O creme do cafezinho famoso"},{id:"linha",k:"Linha completa",bg:"#fff",cap:"Toda a família de produtos Gege",img:"linha-completa"}];
 const slidesEl=document.getElementById('slides'),sdots=document.getElementById('sdots');
 SL.slice(1).forEach(o=>{const p=o.img?{id:'uht-integral',img:o.img,fit:1,n:o.cap}:P.find(x=>x.id===o.id);const d=document.createElement('div');d.className='slide';d.innerHTML=`<div class="spot ${p.img?'photo':''}" style="background:${o.bg}"><span class="c1"></span><span class="c2"></span><span class="kick">${o.k}</span>${pic(p)}<div class="cap"><b>${o.cap}</b><button type="button" data-id="${p.id}">Ver produto</button></div></div>`;slidesEl.appendChild(d)});
-const slEls=[...slidesEl.children];let si=0,sAuto=!matchMedia('(prefers-reduced-motion:reduce)').matches,sHold=false;
+const slEls=[...slidesEl.children];let si=0,sAuto=true,sHold=false;
 sdots.innerHTML=slEls.map((_,i)=>`<button type="button" aria-label="Banner ${i+1}" aria-current="${i===0}" data-i="${i}"></button>`).join('');
-function showS(i,user){si=(i+slEls.length)%slEls.length;slEls.forEach((e,k)=>{e.classList.toggle('on',k===si);e.setAttribute('aria-hidden',k!==si)});[...sdots.children].forEach((b,k)=>b.setAttribute('aria-current',k===si));rot.forEach((e,k)=>e.classList.toggle('on',k===si));if(user)sAuto=false}
+function showS(i,user){si=(i+slEls.length)%slEls.length;slEls.forEach((e,k)=>{e.classList.toggle('on',k===si);e.setAttribute('aria-hidden',k!==si)});[...sdots.children].forEach((b,k)=>b.setAttribute('aria-current',k===si));rot.forEach((e,k)=>e.classList.toggle('on',k===si));if(user){sAuto=false;clearTimeout(window._sRes);window._sRes=setTimeout(()=>sAuto=true,8000)}}
 document.getElementById('sprev').addEventListener('click',()=>showS(si-1,true));
 document.getElementById('snext').addEventListener('click',()=>showS(si+1,true));
 sdots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showS(+b.dataset.i,true)});
@@ -1256,7 +1256,7 @@ function qAnswer(v){if(qAns.length>qi)return;const [q,c,ex]=MY[qi],ok=v===c;qAns
  myths.querySelector('.qbar i').style.width=(qAns.length/MY.length*100)+'%';
  myths.querySelectorAll('.qdots span').forEach((d,i)=>{if(i<qAns.length)d.className=qAns[i]===MY[i][1]?'ok':'no'});
  if(ok)burst(card,14);document.getElementById('qnext').focus({preventScroll:true})}
-function burst(el,n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#f07a1a','#004dbb','#ffd34d','#2a9d5c','#e0352b'];
+function burst(el,n){if(false)return;const cs=['#f07a1a','#004dbb','#ffd34d','#2a9d5c','#e0352b'];
  for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${50+(Math.random()*30-15)}%;top:40%;background:${cs[i%5]};--x:${(Math.random()*2-1)*220}px;--y:${-(Math.random()*180+80)}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;el.appendChild(d);setTimeout(()=>d.remove(),1400)}}
 function qEnd(){const sc=qAns.filter((v,i)=>v===MY[i][1]).length;if(sc>qBest){qBest=sc;try{localStorage.setItem('gege-quiz-best',sc)}catch(e){}}
  const msg=sc===MY.length?'Perfeito! Você é especialista em leite.':sc>=4?'Muito bem! Você entende de leite.':sc>=2?'Bom começo! Agora você sabe um pouco mais.':'Que tal tentar de novo? Agora você já conhece as respostas.';
@@ -1286,11 +1286,11 @@ function placeDrop(){const b=jst.children[ji].querySelector('.bub'),jr=journey.g
  const fs=[...frow.querySelectorAll('.fs')],fr=frow.getBoundingClientRect(),ir=fs[ji].querySelector('i').getBoundingClientRect();fdot.style.left=(ir.left-fr.left+ir.width/2-7)+'px';fs.forEach((x,k)=>x.classList.toggle('on',k===ji))}
 function showJ(i){ji=(i+JS.length)%JS.length;[...jst.children].forEach((b,k)=>b.setAttribute('aria-selected',k===ji));const [k,h,t]=JS[ji];
  jcard.innerHTML=`<div class="jcard in2a"><span class="k">${ji+1}</span><div><h3>${h}</h3><p>${t}</p></div></div>`;placeDrop()}
-jst.addEventListener('click',e=>{const b=e.target.closest('.jst');if(b){showJ(+b.dataset.i);jT=performance.now()}});
+jst.addEventListener('click',e=>{const b=e.target.closest('.jst');if(b){showJ(+b.dataset.i);jT=performance.now()+6000}});
 journey.addEventListener('pointerenter',()=>jHold=true);journey.addEventListener('pointerleave',()=>jHold=false);
 let jT=performance.now();const jRO=new ResizeObserver(()=>placeDrop());jRO.observe(journey);
 showJ(0);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!jHold&&!document.hidden&&performance.now()-jT>2800){showJ(ji+1);jT=performance.now()}},700);
+if(true)setInterval(()=>{if(!jHold&&!document.hidden&&performance.now()-jT>2800){showJ(ji+1);jT=performance.now()}},700);
 /* carrossel de produtos */
 {const pp=document.getElementById('pprev'),pn=document.getElementById('pnext'),pd=document.getElementById('pdots');let pAuto=null,pHold=false;
 const cards=()=>[...grid.querySelectorAll('.pw')];
@@ -1346,10 +1346,10 @@ function paint(){const t=total();cnt2.textContent=t;fab.classList.toggle('show',
  bl.innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);if(!p)return'';return `<div class="bi"><img src="img/${p.img}.jpg" alt=""><div><b>${p.n}</b><small>${p.cat}</small></div><div class="bq"><button type="button" data-bi="${id}" data-d="-1" aria-label="Menos">−</button><output>${bq[id]}</output><button type="button" data-bi="${id}" data-d="1" aria-label="Mais">+</button></div></div>`}).join(''):'<div class="bempty"><i>🧺</i>Sua cestinha está vazia.<br>Toque no <b>+</b> dos produtos para escolher.</div>';
  document.getElementById('bgo').disabled=!ids.length;save()}
 function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
-function fly(fromEl,src){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!fromEl)return;const r=fromEl.getBoundingClientRect();const f=document.createElement('img');f.src=src;f.className='flyer';f.style.left=(r.left+r.width/2-35)+'px';f.style.top=(r.top+r.height/2-35)+'px';document.body.appendChild(f);
+function fly(fromEl,src){if(false||!fromEl)return;const r=fromEl.getBoundingClientRect();const f=document.createElement('img');f.src=src;f.className='flyer';f.style.left=(r.left+r.width/2-35)+'px';f.style.top=(r.top+r.height/2-35)+'px';document.body.appendChild(f);
  const fr=fab.getBoundingClientRect(),tx=(fr.left+31)-(r.left+r.width/2),ty=(fr.top+31)-(r.top+r.height/2);requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${tx}px,${ty}px) scale(.25) rotate(360deg)`;f.style.opacity='.6'}));setTimeout(()=>f.remove(),850)}
 function add(id,el){const p=P.find(x=>x.id===id);if(!p)return;bq[id]=(bq[id]||0)+1;fab.classList.add('show');fly(el,'img/'+p.img+'.jpg');
- setTimeout(()=>{paint();fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
+ setTimeout(()=>{paint();fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump')},false?0:650);
  if(el&&el.classList.contains('addc')){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
  say('🧺 '+p.n+' na cestinha!')}
 grid.addEventListener('click',e=>{const b=e.target.closest('.addc');if(b){e.stopPropagation();add(b.dataset.add,b)}});
@@ -1363,15 +1363,24 @@ document.getElementById('bgo').onclick=()=>{const ids=Object.keys(bq).filter(k=>
  const lines=ids.map(id=>`• ${bq[id]}x ${P.find(x=>x.id===id).n}`);
  subj=SUBJ.findIndex(x=>x[0]==='Fazer um pedido');drawSubj();
  msgEl.value=('Olá, Gege! Gostaria de fazer este pedido:\n'+lines.join('\n')+'\n\nCidade/bairro para entrega: ').slice(0,600);cnt.textContent=msgEl.value.length+'/600';saveDraft();
- closeB();document.getElementById('contato').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=document.getElementById('nome');(n.value?msgEl:n).focus({preventScroll:true})},700);say('Pedido pronto! Complete seus dados 😉')};
+ closeB();window.gegeGo('contato');setTimeout(()=>{const n=document.getElementById('nome');(n.value?msgEl:n).focus({preventScroll:true})},700);say('Pedido pronto! Complete seus dados 😉')};
 paint()}
 
 /* abertura, barra de progresso e encerramento */
 {const it=document.getElementById('splash');let seen=false;try{seen=sessionStorage.getItem('gege-intro')}catch(e){}
  const hide=()=>{it.classList.add('out');try{sessionStorage.setItem('gege-intro','1')}catch(e){}setTimeout(()=>it.remove(),700)};
- if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches)it.remove();else{it.addEventListener('click',hide);setTimeout(hide,1700)}
+ if(seen||false)it.remove();else{it.addEventListener('click',hide);setTimeout(hide,1700)}
  const sp=document.getElementById('sprog');const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener('scroll',upd,{passive:true});upd();
  const fy=document.getElementById('fyr');let fdone=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fdone){fdone=true;const t0=performance.now(),Y=new Date().getFullYear();const st=n=>{const k=Math.min(1,(n-t0)/1800);fy.textContent=Math.round(Y-(Y-1988)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}},{threshold:.5}).observe(fy)}
+
+/* navegação interna robusta (funciona também dentro de visualizadores/iframes) */
+{const goTo=id=>{const el=document.getElementById(id);if(!el)return false;const hh=(document.querySelector('header')||{}).offsetHeight||64;const y=el.getBoundingClientRect().top+scrollY-hh-8;try{scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){scrollTo(0,y)}return true};
+ window.gegeGo=goTo;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id)return;if(goTo(id))e.preventDefault()});}
+
+/* menu: vira hambúrguer sempre que os links não cabem na tela */
+{const hd=document.querySelector('header'),mn=document.getElementById('menu');const fit=()=>{hd.classList.remove('compact');if(innerWidth<=900)return;const over=mn.getBoundingClientRect().right>innerWidth-4||mn.offsetHeight>110;hd.classList.toggle('compact',over)};
+ fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit)}
 
 }
 </script>
